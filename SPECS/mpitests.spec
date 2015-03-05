@@ -1,7 +1,7 @@
 Summary: MPI Benchmarks and tests
 Name: mpitests
 Version: 3.2
-Release: 11%{?dist}
+Release: 12%{?dist}
 License: BSD
 Group: Applications/Engineering
 # We get the mpitests.tar.gz file from an OFED release.
@@ -14,8 +14,8 @@ Patch0: mpitests-3.2-make.patch
 Patch1: mpitests-win-free.patch
 Provides: mpitests
 BuildRequires: hwloc-devel, libibmad-devel
-# mvapich2 only exists on these three arches
-ExclusiveArch: i686 i386 x86_64 ia64
+# mvapich2 only exists on these arches
+ExclusiveArch: i686 i386 x86_64 ia64 ppc64le
 
 %description
 Set of popular MPI benchmarks:
@@ -142,6 +142,10 @@ rm -rf %{buildroot}
 %{_libdir}/mvapich2-psm/bin/*
 %endif
 %changelog
+* Tue Sep 9 2014 Dan Horák <dhorak@redhat.com) - 3.2-12
+- enable on ppc64le
+- Resolves:#1125616
+
 * Mon Jan 6 2014 Jay Fenlason <fenlason@redhat.com) - 3.2-11
 - Fix flags regexes
   Resolves: rhbz1048884
