@@ -1,19 +1,19 @@
-%global intel_mpi_bench_vers 2018.1
-%global osu_micro_bench_vers 5.4.2
+%global intel_mpi_bench_vers IMB-v2019.6
+%global osu_micro_bench_vers 5.6.2
 Summary: MPI Benchmarks and tests
 Name: mpitests
 Version: %{osu_micro_bench_vers}
-Release: 4%{?dist}
+Release: 1%{?dist}
 License: CPL and BSD
 Group: Applications/Engineering
 # These days we get the benchmark soucres from Intel and OSU directly
 # rather than from openfabrics.
 URL: http://www.openfabrics.org
 # https://software.intel.com/en-us/articles/intel-mpi-benchmarks
-Source0: https://github.com/intel/mpi-benchmarks/archive/v%{intel_mpi_bench_vers}.tar.gz
+Source0: https://github.com/intel/mpi-benchmarks/archive/%{intel_mpi_bench_vers}.tar.gz
 Source1: http://mvapich.cse.ohio-state.edu/download/mvapich/osu-micro-benchmarks-%{osu_micro_bench_vers}.tar.gz
 # Only for old openmpi
-Patch101: OMB-disable-collective-async.patch
+#Patch101: OMB-disable-collective-async.patch
 BuildRequires: hwloc-devel, libibmad-devel, rdma-core-devel
 
 %description
@@ -75,13 +75,14 @@ export CC=mpicc
 export CXX=mpicxx
 export FC=mpif90
 export F77=mpif77
-export CFLAGS="$RPM_OPT_FLAGS -fno-strict-aliasing"
+export CFLAGS="$RPM_OPT_FLAGS -fno-strict-aliasing -fPIC"
+export CXXFLAGS="$RPM_OPT_FLAGS -fno-strict-aliasing -fPIC"
 do_build() {
   mkdir build-$MPI_COMPILER
   cp -al mpi-benchmarks-%{intel_mpi_bench_vers} osu-micro-benchmarks-%{osu_micro_bench_vers} build-$MPI_COMPILER
-  cd build-$MPI_COMPILER/mpi-benchmarks-%{intel_mpi_bench_vers}/src
-  make -f make_mpich OPTFLAGS="%{build_cflags}" LDFLAGS="%{build_ldflags}" MPI_HOME="$MPI_HOME" all
-  cd ../../osu-micro-benchmarks-%{osu_micro_bench_vers}
+  cd build-$MPI_COMPILER/mpi-benchmarks-%{intel_mpi_bench_vers}
+  make OPTFLAGS="%{build_cflags}" LDFLAGS="%{build_ldflags}" MPI_HOME="$MPI_HOME" all
+  cd ../osu-micro-benchmarks-%{osu_micro_bench_vers}
   %configure
   make %{?_smp_mflags}
   cd ../..
@@ -119,11 +120,11 @@ do_install() {
   find %{buildroot}/staging -name 'osu_*' -type f -perm -111 | while read X; do
     mv $X %{buildroot}$MPI_BIN/mpitests-$(basename $X)
   done
-  cd ../mpi-benchmarks-%{intel_mpi_bench_vers}/src
+  cd ../mpi-benchmarks-%{intel_mpi_bench_vers}/
   for X in IMB-*; do
     cp $X %{buildroot}$MPI_BIN/mpitests-$X
   done
-  cd ../../..
+  cd ../..
 }
 
 # do N installs, one for each mpi stack
@@ -168,6 +169,11 @@ do_install
 %endif
 
 %changelog
+* Tue May 12 2020 Honggang Li <honli@redhat.com> - 5.6.2-1
+- Update OSU benchmarks to upstream release 5.6.2
+- Update IMB benchmarks to upstream release v2019.6
+- Resolves: rhbz#1817837
+
 * Sat Sep 22 2018 Jarod Wilson <jarod@redhat.com> - 5.4.2-4
 - Properly fix build and linker flags, annocheck now silent
 - Resolves: rhbz#1624145
