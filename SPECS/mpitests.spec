@@ -1,5 +1,5 @@
 %global intel_mpi_bench_vers IMB-v2019.6
-%global osu_micro_bench_vers 5.6.2
+%global osu_micro_bench_vers 5.6.3
 Summary: MPI Benchmarks and tests
 Name: mpitests
 Version: %{osu_micro_bench_vers}
@@ -169,6 +169,10 @@ do_install
 %endif
 
 %changelog
+* Thu Oct 15 2020 Honggang Li <honli@redhat.com> - 5.6.3-1
+- Update OSU benchmarks to upstream release 5.6.3
+- Resolves: rhbz#1888568
+
 * Tue May 12 2020 Honggang Li <honli@redhat.com> - 5.6.2-1
 - Update OSU benchmarks to upstream release 5.6.2
 - Update IMB benchmarks to upstream release v2019.6
