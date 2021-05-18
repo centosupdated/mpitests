@@ -1,5 +1,5 @@
 %global intel_mpi_bench_vers IMB-v2019.6
-%global osu_micro_bench_vers 5.6.2
+%global osu_micro_bench_vers 5.7
 Summary: MPI Benchmarks and tests
 Name: mpitests
 Version: %{osu_micro_bench_vers}
@@ -15,6 +15,7 @@ Source1: http://mvapich.cse.ohio-state.edu/download/mvapich/osu-micro-benchmarks
 # Only for old openmpi
 #Patch101: OMB-disable-collective-async.patch
 BuildRequires: hwloc-devel, libibmad-devel, rdma-core-devel
+BuildRequires: automake, autoconf, libtool
 
 %description
 A set of popular MPI benchmarks:
@@ -83,6 +84,7 @@ do_build() {
   cd build-$MPI_COMPILER/mpi-benchmarks-%{intel_mpi_bench_vers}
   make OPTFLAGS="%{build_cflags}" LDFLAGS="%{build_ldflags}" MPI_HOME="$MPI_HOME" all
   cd ../osu-micro-benchmarks-%{osu_micro_bench_vers}
+  autoreconf -vif
   %configure
   make %{?_smp_mflags}
   cd ../..
@@ -169,6 +171,14 @@ do_install
 %endif
 
 %changelog
+* Tue Dec 22 2020 Honggang Li <honli@redhat.com> - 5.7-1
+- Update OSU benchmarks to upstream release 5.7
+- Resolves: rhbz#1909632
+
+* Thu Oct 15 2020 Honggang Li <honli@redhat.com> - 5.6.3-1
+- Update OSU benchmarks to upstream release 5.6.3
+- Resolves: rhbz#1888568
+
 * Tue May 12 2020 Honggang Li <honli@redhat.com> - 5.6.2-1
 - Update OSU benchmarks to upstream release 5.6.2
 - Update IMB benchmarks to upstream release v2019.6
