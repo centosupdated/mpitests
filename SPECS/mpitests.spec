@@ -1,9 +1,9 @@
-%global intel_mpi_bench_vers IMB-v2019.6
-%global osu_micro_bench_vers 5.7
+%global intel_mpi_bench_vers IMB-v2021.2
+%global osu_micro_bench_vers 5.7.1
 Summary: MPI Benchmarks and tests
 Name: mpitests
-Version: %{osu_micro_bench_vers}
-Release: 1%{?dist}
+Version: 5.7
+Release: 2%{?dist}
 License: CPL and BSD
 Group: Applications/Engineering
 # These days we get the benchmark soucres from Intel and OSU directly
@@ -11,7 +11,7 @@ Group: Applications/Engineering
 URL: http://www.openfabrics.org
 # https://software.intel.com/en-us/articles/intel-mpi-benchmarks
 Source0: https://github.com/intel/mpi-benchmarks/archive/%{intel_mpi_bench_vers}.tar.gz
-Source1: http://mvapich.cse.ohio-state.edu/download/mvapich/osu-micro-benchmarks-%{osu_micro_bench_vers}.tar.gz
+Source1: http://mvapich.cse.ohio-state.edu/download/mvapich/osu-micro-benchmarks-%{osu_micro_bench_vers}.tgz
 # Only for old openmpi
 #Patch101: OMB-disable-collective-async.patch
 BuildRequires: hwloc-devel, libibmad-devel, rdma-core-devel
@@ -67,7 +67,7 @@ MPI test suite compiled against the mvapich2 package using OmniPath
 %prep
 %setup -c 
 %setup -T -D -a 1
-cd osu-micro-benchmarks-%{version}
+cd osu-micro-benchmarks-5.7.1
 cd ..
 
 %build
@@ -171,6 +171,11 @@ do_install
 %endif
 
 %changelog
+* Thu May 13 2021 Honggang Li <honli@redhat.com> - 5.7-2
+- Update OSU benchmarks to upstream release 5.7.1
+- Update Intel MPI Benchmarks 2021.2
+- Resolves: rhbz#1960078
+
 * Tue Dec 22 2020 Honggang Li <honli@redhat.com> - 5.7-1
 - Update OSU benchmarks to upstream release 5.7
 - Resolves: rhbz#1909632
