@@ -1,9 +1,9 @@
-%global intel_mpi_bench_vers IMB-v2021.2
-%global osu_micro_bench_vers 5.7.1
+%global intel_mpi_bench_vers IMB-v2021.3
+%global osu_micro_bench_vers 5.8
 Summary: MPI Benchmarks and tests
 Name: mpitests
-Version: 5.7
-Release: 4%{?dist}
+Version: 5.8
+Release: 1%{?dist}
 License: CPL and BSD
 Group: Applications/Engineering
 # These days we get the benchmark soucres from Intel and OSU directly
@@ -68,7 +68,7 @@ MPI test suite compiled against the mvapich2 package using OmniPath
 %prep
 %setup -c 
 %setup -T -D -a 1
-cd osu-micro-benchmarks-5.7.1
+cd osu-micro-benchmarks-5.8
 cd ..
 
 %build
@@ -172,6 +172,11 @@ do_install
 %endif
 
 %changelog
+* Wed Dec 08 2021 Honggang Li <honli@redhat.com> - 5.8-1
+- Update OSU benchmarks to upstream release 5.8
+- Update Intel MPI Benchmarks 2021.3
+- Resolves: rhbz#2015392
+
 * Mon Aug 09 2021 Mohan Boddu <mboddu@redhat.com> - 5.7-4
 - Rebuilt for IMA sigs, glibc 2.34, aarch64 flags
   Related: rhbz#1991688
